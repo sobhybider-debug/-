@@ -1,0 +1,281 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile, XP, stats, and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "country": { "type": "string" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "weeklyPoints": { "type": "integer" },
+        "monthlyPoints": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "correctAnswers": { "type": "integer" },
+        "totalAnswers": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "dailyStreak": { "type": "integer" },
+        "lastLoginDay": { "type": "string" },
+        "banned": { "type": "boolean" },
+        "blockedUids": { "type": "array" },
+        "unlockedBadges": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "avatarId", "country", "xp", "level", "totalPoints", "banned", "createdAt", "updatedAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Player match history record.",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string" },
+        "score": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "maxStreak": { "type": "integer" },
+        "won": { "type": "boolean" },
+        "xpEarned": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mode", "score", "correctCount", "totalQuestions", "won", "xpEarned", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public player leaderboard stats without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "country": { "type": "string" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "weeklyPoints": { "type": "integer" },
+        "monthlyPoints": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "correctAnswers": { "type": "integer" },
+        "totalAnswers": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "online": { "type": "boolean" },
+        "banned": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "avatarId", "country", "xp", "level", "totalPoints", "banned", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request or friendship link between two players.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "fromUsername": { "type": "string" },
+        "fromAvatarId": { "type": "string" },
+        "toUid": { "type": "string" },
+        "toUsername": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "fromUsername", "fromAvatarId", "toUid", "toUsername", "status", "memberUids", "createdAt", "updatedAt"]
+    },
+    "QuizRoom": {
+      "title": "QuizRoom",
+      "description": "Synchronized multiplayer room for 2-8 players and spectators.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "mode": { "type": "string", "enum": ["duel", "private", "group", "random"] },
+        "isPublic": { "type": "boolean" },
+        "allowJoin": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished"] },
+        "maxPlayers": { "type": "integer" },
+        "questionCount": { "type": "integer" },
+        "categories": { "type": "array" },
+        "difficulties": { "type": "array" },
+        "timeLimitSec": { "type": "integer" },
+        "pointsMode": { "type": "string", "enum": ["standard", "speed"] },
+        "currentQuestionIndex": { "type": "integer" },
+        "questionIds": { "type": "array" },
+        "memberUids": { "type": "array" },
+        "spectatorUids": { "type": "array" },
+        "winnerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostUid", "roomCode", "mode", "isPublic", "allowJoin", "status", "maxPlayers", "questionCount", "categories", "difficulties", "timeLimitSec", "pointsMode", "currentQuestionIndex", "questionIds", "memberUids", "spectatorUids", "createdAt", "updatedAt"]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Live state of a participant inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "ready": { "type": "boolean" },
+        "score": { "type": "integer" },
+        "currentAnswerIndex": { "type": "integer" },
+        "lastQuestionAnswered": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "kicked": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "userId", "username", "avatarId", "ready", "score", "currentAnswerIndex", "lastQuestionAnswered", "streak", "correctCount", "kicked", "joinedAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "In-room chat message or quick reaction.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderAvatar": { "type": "string" },
+        "text": { "type": "string" },
+        "reaction": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "senderAvatar", "text", "createdAt"]
+    },
+    "MatchmakingEntry": {
+      "title": "MatchmakingEntry",
+      "description": "Queue entry for 1v1 random online matchmaking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "level": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "status": { "type": "string", "enum": ["waiting", "matched"] },
+        "roomId": { "type": "string" },
+        "opponentUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "avatarId", "level", "totalPoints", "status", "createdAt", "updatedAt"]
+    },
+    "CloudQuestion": {
+      "title": "CloudQuestion",
+      "description": "Admin-managed cloud trivia or IQ question.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard", "very_hard"] },
+        "type": { "type": "string", "enum": ["mcq", "true_false", "genius"] },
+        "promptAr": { "type": "string" },
+        "optionsAr": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "acceptedTextAnswers": { "type": "array" },
+        "explanationAr": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "difficulty", "type", "promptAr", "optionsAr", "correctIndex", "approved", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Admin broadcast notification.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "createdBy", "active", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Abuse report submitted by a player.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reportedUid": { "type": "string" },
+        "reason": { "type": "string" },
+        "roomId": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedUid", "reason", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin access record.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string" }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Player profiles and stats."
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "User match history."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard stats."
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend requests and friendships."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/QuizRoom" },
+      "description": "Synchronized multiplayer quiz rooms."
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Players inside a room."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Chat and reactions inside a room."
+    },
+    "/matchmaking_queue/{userId}": {
+      "schema": { "$ref": "#/entities/MatchmakingEntry" },
+      "description": "1v1 random matchmaking queue."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/CloudQuestion" },
+      "description": "Cloud question bank managed by admin."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Admin broadcast notifications."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Player moderation reports."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role grants."
+    }
+  }
+}

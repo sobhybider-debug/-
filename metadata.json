@@ -1,0 +1,6 @@
+{
+  "name": "IQ Challenge",
+  "description": "لعبة اختبر ذكاءك للمسابقات الثقافية والعلمية وألغاز المنطق باللغة العربية مع أوضاع اللعب الفردي والأوفلاين والتحديات الجماعية أونلاين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
